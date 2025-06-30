@@ -1,0 +1,59 @@
+---
+import "../styles/global.css";
+
+import { ClientRouter } from "astro:transitions";
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#0a2df8" />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: light)"
+      content="black"
+    />
+    <meta
+      name="theme-color"
+      media="(prefers-color-scheme: dark)"
+      content="white"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:locale" content="es_BO" />
+    <meta property="og:type" content="website" />
+    <meta name="author" content="Juan Vladimir" />
+    <meta
+      name="description"
+      content="Genera un archivo pdf con el formato para los beneficios del CPV 2024"
+    />
+    <meta
+      property="og:description"
+      content="Genera un archivo pdf con el formato para los beneficios del CPV 2024"
+    />
+    <meta property="og:url" content="https://juanvladimir13.web.app/" />
+    <meta
+      property="og:title"
+      content="Generador de formulario de beneficios del CPV 2024"
+    />
+    <meta property="og:image:type" content="image/jpg" />
+    <meta property="og:image:height" content="250" />
+    <meta property="og:image:width" content="250" />
+    <meta
+      property="og:image"
+      content="https://res.cloudinary.com/juanvladimir13/image/upload/v1712330060/me/profile.jpg"
+    />
+    <slot name="head" />
+    <title>{title || "default"}</title>
+    <ClientRouter />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

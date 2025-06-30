@@ -1,0 +1,258 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+
+---
+<BaseLayout title="Generar reporte">
+  <section id="header">
+    <h3>FORMULARIO DE REGISTRO DE BENEFICIO PARA ESTUDIANTES DE EDUCACIÓN SECUNDARIA COMUNITARIA PRODUCTIVA - PARTICIPANTES EN EL CPV-2024</h3>
+  </section>
+
+  <section id="body">
+    <p class="body-title">DATOS PERSONALES:</p>
+
+    <p id="data-nombres"><span>NOMBRE(S): </span> </p>
+    <div>
+      <p id="data-apellido-paterno"><span>APELLIDO PATERNO: </span> </p>
+      <p id="data-apellido-materno"><span>APELLIDO MATERNO: </span> </p>
+    </div>
+    <div>
+      <p id="data-carnet"><span>CÉDULA DE IDENTIDAD: </span> </p>
+      <p id="data-complemento"><span>COMPLEMENTO: </span> </p>
+    </div>
+    
+    <p id="data-rude"><span>CÓDIGO RUDE: </span> </p>
+    <p id="data-fecha-nacimiento"><span>FECHA DE NACIMIENTO: </span> </p>
+    <p id="data-celular"><span>TELÉFONO/CELULAR: </span> </p>
+    <p id="data-ue"><span>UNIDAD EDUCATIVA: </span> </p>
+    <p id="data-escolaridad"><span>AÑO DE ESCOLARIDAD: </span> </p>
+  </section>
+  
+  <section id="areas">
+    <table>
+      <thead>
+        <tr>
+          <th width="5%" scope="col" rowspan="2">N</th>
+          <th width="50%" scope="col" rowspan="2">ÁREA o ÁREAS DE SABERES Y CONOCIMIENTOS ELEGIDAS</th>
+          <th width="30%" scope="col" colspan="2">PUNTAJE</th>
+          <th width="15%" scope="col" rowspan="2">TOTAL</th>
+        </tr>
+        <tr>
+          <th scope="col">SEGUNDO TRIMESTRE</th>
+          <th scope="col">TERCER TRIMESTRE</th>
+        </tr>
+      </thead>
+      <tbody id="areas-body">
+      </tbody>
+      <tfoot>
+        <tr>
+          <th colspan="2">TOTAL</th>
+          <td id="total-segundo" scope="row" class="text-center"></td>
+          <td id="total-tercer" scope="row" class="text-center"></td>
+          <td id="total" rowspan="2" class="text-center"></td>
+        </tr>
+        <tr>
+          <th scope="row" colspan="4">TOTAL (HASTA 30 PUNTOS)</th>
+        </tr>
+      </tfoot>
+    </table>
+  </section>
+
+  <div class="btn-container print-none">
+    <button id="bth-print" class="btn-primary">Guardar PDF</button>
+  </div>
+  
+  <section id="firmas">
+    <div id="firma-estudiante">
+      <p class="print-hidden print-only">Firma del Estudiante</p>
+      <div>
+        <p  class="print-hidden print-only text-center">Firma Padre/Madre/Tutor</p>
+        <p id="data-firma-tutor" class="print-hidden print-only text-center">Nombre: </p>
+      </div>
+    </div>
+    
+    <p id="firma-director" class="print-hidden print-only">Firma y sello del Director de la UE</p>
+  
+    <p id="firma-nota" class="print-hidden print-only"><strong>Nota:</strong> Una vez realizado el llenado del presente formulario y la firma correspondiente, no se permitira realizar cambio en los datos consignados, considerando que el puntaje no debe ser con decimales.</p>
+  </section>
+  
+  
+</BaseLayout>
+<style>
+  #header, #body, #firmas, #areas .btn-container {
+    padding: 0px var(--padding-sm);
+  }
+
+  #header {
+    margin-top: 30px;
+  }
+
+  #areas {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 20px;
+    margin-top: 20px;
+  }
+
+  #areas > table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 425px;
+  }
+
+  th, td {
+    padding: 6px 7px;
+    border: 1px solid #ddd;
+  }
+
+  h3 {
+    line-height: 1;
+    text-align: center;
+  }
+
+  .body-title {
+    font-weight: 600;
+    margin-top: 10px;
+  }
+
+  #body {
+    margin-top: 15px;
+  }
+  #body > p , #body > div > p {
+    margin-bottom: 5px;
+  }
+  #body > p > span, #body > div> p > span {
+    font-weight: 600;
+  }
+
+  #body > div {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  #firma-estudiante {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 100px;
+  }
+
+  #firma-estudiante-tutor {
+    display: flex;
+    justify-content: space-around;
+  }
+
+  #firma-director {
+    text-align: center;
+    margin-top: 150px;
+  }
+
+  #firma-nota {
+    margin-top: 25px;
+  }
+
+  @media print {
+    #header {
+      margin-top: 0px;
+    }
+  }
+
+  @media screen and (min-width: 767px) {
+    #header, #body, #firmas, #areas, .btn-container {
+      padding: 0px var(--padding-md);
+    }
+
+    #header, #body, #areas, #firmas, .btn-container {
+      max-width: 767px;
+      margin: 0px auto;
+    }
+
+    .btn-container {
+      margin-top: 15px;
+    }
+
+    #areas {
+      margin-top: 15px;
+      width: fit-content;
+    }
+
+    #header {
+      margin-top: 30px;
+    }
+  }
+
+  
+</style>
+
+<script>
+  const btnPrint = document.getElementById('bth-print');
+  btnPrint?.addEventListener('click', ()=>{
+    window.print();
+  });
+
+  const setDataParagraph = (htmlElementId, value) => {
+    if (value == undefined) {
+      location.href='/';
+      return;
+    }
+    const element = document.getElementById(htmlElementId);
+      element?.appendChild(document.createTextNode(value));
+  }
+
+  window.addEventListener('load', (evt)=>{
+    
+    const estudianteModel = localStorage.getItem('estudiante') || '{}';
+    const materiasModel = localStorage.getItem('materias') || '[]';
+
+    const estudiante = JSON.parse(estudianteModel);
+    const materias = JSON.parse(materiasModel);
+
+    if (Object.keys(estudiante).length > 0) {
+      document.title = `${estudiante.escolaridad}-${estudiante.apellidoPaterno}-${estudiante.apellidoMaterno}-${estudiante.nombres}`;
+
+      setDataParagraph('data-nombres', estudiante.nombres);
+      setDataParagraph('data-apellido-paterno', estudiante.apellidoPaterno);
+      setDataParagraph('data-apellido-materno', estudiante.apellidoMaterno);
+      setDataParagraph('data-carnet', estudiante.carnet);
+      setDataParagraph('data-complemento', estudiante.complemento);
+      setDataParagraph('data-rude', estudiante.rude);
+
+      const partes = estudiante.fechaNacimiento.split('-');
+      let fechaFormateada = `${partes[2]}/${partes[1]}/${partes[0]}`
+      setDataParagraph('data-fecha-nacimiento', fechaFormateada);
+      setDataParagraph('data-celular', estudiante.celular);
+      setDataParagraph('data-ue', estudiante.ue);
+      setDataParagraph('data-escolaridad', estudiante.escolaridad);
+      setDataParagraph('data-firma-tutor', estudiante.tutor);
+    }
+
+
+    if (materias.length > 0) {
+      let rows = '';
+      for(let index=0; index < materias.length; index++) {
+        const {materia, segundotrimestre, tercertrimestre, total} = materias[index];
+        rows += `
+          <tr style="padding: 6px 7px;border: 1px solid #ddd;">
+          <th style="padding: 6px 7px;border: 1px solid #ddd;" scope="row">${index+1}</th>
+          <td style="padding: 6px 7px;border: 1px solid #ddd;">${materia}</td>
+          <td style="padding: 6px 7px;border: 1px solid #ddd;" class="text-center">${segundotrimestre || ''}</td>
+          <td style="padding: 6px 7px;border: 1px solid #ddd;" class="text-center">${tercertrimestre || ''}</td>
+          <td style="padding: 6px 7px;border: 1px solid #ddd;" class="text-center">${total || ''}</td>
+        </tr>
+          `
+      }
+
+      let notaSegundoTrimestre =0;
+      let notaTercerTrimestre = 0;
+      
+      for(let index=0; index < materias.length; index++){
+        notaSegundoTrimestre += materias[index].segundotrimestre;
+        notaTercerTrimestre += materias[index].tercertrimestre;
+      }
+      
+      document.getElementById('total-segundo')!.textContent = notaSegundoTrimestre || '';
+      document.getElementById('total-tercer')!.textContent = notaTercerTrimestre || '';
+      document.getElementById('total')!.textContent = notaSegundoTrimestre + notaTercerTrimestre;
+      document.getElementById('areas-body')!.innerHTML = rows;
+    }
+  })
+</script>

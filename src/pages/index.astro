@@ -1,16 +1,424 @@
 ---
-
+import BaseLayout from "@layouts/BaseLayout.astro";
+import data from "@content/home/data.yml";
 ---
+<BaseLayout title="Registro de estudiante">
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+  <h3 class="title-h3">Generador de formulario de registro de beneficio de participante del CPV 2024</h3>
+  <section id="container-formulario">
+    <h4 class="title-h4">Datos personales</h4>
+    <form id="estudiante-form" autocomplete="on">
+      <div class="input-form-group" id="crude">
+        <label for="rude">Código RUDE</label>
+        <input type="text" name="rude" class="input-form" id="rude">
+      </div>
+
+      <div class="input-form-group" id="ccelular">
+        <label for="celular">Teléfono/Celular</label>
+        <input type="tel" name="celular" pattern="\d{4,4}" class="input-form" id="celular">
+      </div>
+
+      <div class="input-form-group" id="cfecha-nacimiento">
+        <label for="fecha-nacimiento">Fecha de Nacimiento</label>
+        <input type="date" name="fecha-nacimiento" class="input-form" id="fecha-nacimiento">
+      </div>
+
+      <div class="input-form-group" id="ccarnet">
+        <label for="carnet">Cédula de Identidad</label>
+        <input type="number" name="carnet" class="input-form" id="carnet">
+      </div>
+
+      <div class="input-form-group" id="ccomplemento">
+        <label for="complemento">Complemento</label>
+        <input type="text" name="complemento" class="input-form" id="complemento">
+      </div>
+
+      <div class="input-form-group" id="cnombres">
+        <label for="nombres">Nombres</label>
+        <input type="text" name="nombres" class="input-form" id="nombres">
+      </div>
+
+      <div class="input-form-group" id="capellido-paterno">
+        <label for="apellido-paterno">Apellido Paterno</label>
+        <input type="text" name="apellido-paterno" class="input-form" id="apellido-paterno">
+      </div>
+
+      <div class="input-form-group" id="capellido-materno">
+        <label for="apellido-materno">Apellido Materno</label>
+        <input type="text" name="apellido-materno" class="input-form" id="apellido-materno">
+      </div>
+
+      <div class="input-form-group" id="cue">
+        <label for="ue">Unidad Educativa</label>
+        <select name="ue" class="select-form" id="ue">
+          {
+            data.ue.map((ue: string)=> (
+            <option>{ue}</option>
+            ))
+          }
+        </select>
+      </div>
+
+      <div class="input-form-group" id="cescolaridad">
+        <label for="escolaridad">Año de escolaridad</label>
+        <select name="escolaridad" class="select-form" id="escolaridad">
+          {
+            data.escolaridad.map((escolaridad:string)=>(
+            <option>{escolaridad}</option>
+            ))
+          }
+        </select>
+      </div>
+
+      <div class="input-form-group" id="ctutor">
+        <label for="tutor">Padre/Madre/Tutor</label>
+        <input type="text" name="tutor" class="input-form" id="tutor">
+      </div>
+    </form>
+  </section>
+<hr>
+  <section id="container-notas">
+    <h4 class="title-h4">Registro de notas</h4>
+    <form id="areas-form" autocomplete="on">
+      <div class="area">
+        <div class="materia-area">
+          <label for="materia0">Area 1</label>
+          <select name="materia0" class="select-form" id="materia0">
+            <option>NINGUNA</option>
+            {
+              data.area.map((area:string)=>(
+              <option>{area}</option>
+              ))
+            }
+          </select>
+        </div>
+        <div class="materia-nota-container">
+          <div class="materia-nota">
+            <label for="nota02">2do Trim: </label>
+            <input type="number" name="nota02" class="input-form" id="nota02" min="0" max="30" value="0">
+          </div>
+          <div class="materia-nota">
+            <label for="nota03">3er Trim: </label>
+            <input type="number" name="nota03" class="input-form" id="nota03" min="0" max="30" value="0">
+          </div>
+        </div>
+      </div>
+
+      <div class="area">
+        <div class="materia-area">
+          <label for="materia1">Area 2</label>
+          <select name="materia1" class="select-form" id="materia1">
+            <option>NINGUNA</option>
+            {
+              data.area.map((area:string)=>(
+              <option>{area}</option>
+              ))
+            }
+          </select>
+        </div>
+        <div class="materia-nota-container">
+          <div class="materia-nota">
+            <label for="nota12">2do Trim: </label>
+            <input type="number" name="nota12" class="input-form" id="nota12" min="0" max="30" value="0">
+          </div>
+          <div class="materia-nota">
+            <label for="nota13">3er Trim: </label>
+            <input type="number" name="nota13" class="input-form" id="nota13" min="0" max="30" value="0">
+          </div>
+        </div>
+      </div>
+
+      <div class="area">
+        <div class="materia-area">
+          <label for="materia2">Area 3</label>
+        <select name="materia2" class="select-form" id="materia2">
+          <option>NINGUNA</option>
+          {
+            data.area.map((area:string)=>(
+            <option>{area}</option>
+            ))
+          }
+        </select>
+        </div>
+        <div class="materia-nota-container">
+          <div class="materia-nota">
+            <label for="nota22">2do Trim: </label>
+            <input type="number" name="nota22" class="input-form" id="nota22" min="0" max="30" value="0">
+          </div>
+          <div class="materia-nota">
+            <label for="nota23">3er Trim: </label>
+            <input type="number" name="nota23" class="input-form" id="nota23" min="0" max="30" value="0">
+          </div>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <div class="btn-container">
+    <button class="btn-primary" id="btn-generar-reporte">Generar Reporte</button>
+  </div>
+
+</BaseLayout>
+
+<style>
+  #container-formulario {
+    padding: 0px var(--padding-sm);
+
+  }
+
+  #container-notas {
+    padding: 0px var(--padding-sm);
+  }
+
+  .btn-container {
+    margin-top: 20px;
+    margin-bottom: 50px;
+    padding: 0px var(--padding-sm);
+  }
+
+  h3 {
+    padding: 0px var(--padding-sm);
+    margin-top: 20px;
+    margin-bottom: 10px;
+    line-height: 1;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  .area {
+    margin-bottom: 10px;
+  }
+
+  .materia-trimestre-nota {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .materia-area {
+    margin-bottom: 10px;
+  }
+
+  .materia-nota-container {
+    display : flex;
+    column-gap: 10px;
+  }
+
+  .materia-nota > input {
+    text-align: center;
+  }
+
+  .btn-reporte {
+    margin-top: 25px;
+    margin-bottom: 30px;
+  }
+
+  @media screen and (min-width: 767px) {
+    #container-formulario , #container-notas , .btn-container {
+      padding: 0px var(--padding-md);
+      max-width: 996px;
+    }
+
+    #estudiante-form {
+      display: grid;
+      column-gap: 15px;
+      row-gap: 5px;
+      grid-template-areas:
+        "crude crude ccelular ."
+        "cfecha-nacimiento ccarnet ccomplemento ."
+        "cnombres cnombres . ."
+        "capellido-paterno capellido-paterno capellido-materno capellido-materno"
+        "cue cue cescolaridad cescolaridad"
+        "ctutor ctutor . .";
+    }
+
+    #cnombres {
+      grid-area: cnombres;
+    }
+
+    #capellido-paterno {
+      grid-area: capellido-paterno;
+    }
+
+    #capellido-materno {
+      grid-area: capellido-materno;
+    }
+
+    #crude {
+      grid-area: crude;
+    }
+
+    #cue {
+      grid-area: cue;
+    }
+
+    #ctutor {
+      grid-area: ctutor;
+    }
+
+    #cescolaridad {
+      grid-area: cescolaridad;
+    }
+
+    #cfecha-nacimiento {
+      grid-area: cfecha-nacimiento;
+    }
+
+    #ccomplemento {
+      grid-area: ccomplemento;
+    }
+
+    #ccarnet {
+      grid-area: ccarnet;
+    }
+
+    #ccelular {
+      grid-area: ccelular;
+    }
+  }
+
+@media screen and (min-width: 993px) {
+
+}
+</style>
+
+<script>
+  const validarEstudiante = (estudianteFormData): Object=> {
+    const nombres = estudianteFormData.get('nombres') || '';
+    const apellidoPaterno = estudianteFormData.get('apellido-paterno') || '';
+    const apellidoMaterno = estudianteFormData.get('apellido-materno') || '';
+    const tutor = estudianteFormData.get('tutor') || '';
+    const carnet = estudianteFormData.get('carnet') || '';
+    const complemento = estudianteFormData.get('complemento') || '';
+    const rude = estudianteFormData.get('rude') || '';
+    const fechaNacimiento = estudianteFormData.get('fecha-nacimiento') || '';
+    const celular = estudianteFormData.get('celular') || '';
+    const ue = estudianteFormData.get('ue') || '';
+    const escolaridad = estudianteFormData.get('escolaridad') || '';
+
+    if (!nombres.trim()) return {};
+    if (!apellidoPaterno.trim()) return {};
+    if (!apellidoMaterno.trim()) return {};
+    if (!tutor.trim()) return {};
+    if (!carnet.trim()) return {};
+    if (!rude.trim()) return {};
+    if (!fechaNacimiento) return {};
+    if (!celular.trim()) return {};
+
+    return {
+      'nombres': nombres.trim().toUpperCase(),
+      'apellidoPaterno':apellidoPaterno.trim().toUpperCase(),
+      'apellidoMaterno':apellidoMaterno.trim().toUpperCase(),
+      'tutor':tutor.trim().toUpperCase(),
+      'carnet':carnet,
+      'complemento':complemento.toUpperCase(),
+      'rude':rude,
+      'fechaNacimiento':fechaNacimiento,
+      'celular':celular,
+      'ue':ue.toUpperCase(),
+      'escolaridad':escolaridad.toUpperCase()
+    }
+  };
+
+  const validarMaterias = (areaFormData): Object[] => {
+    const materia0 = areaFormData.get('materia0') || '';
+    const nota02 = Number(areaFormData.get('nota02')) || 0;
+    const nota03 = Number(areaFormData.get('nota03')) || 0;
+
+    const materia1 = areaFormData.get('materia1') || '';
+    const nota12 = Number(areaFormData.get('nota12')) || 0;
+    const nota13 = Number(areaFormData.get('nota13')) || 0;
+
+    const materia2 = areaFormData.get('materia2') || '';
+    const nota22 = Number(areaFormData.get('nota22')) || 0;
+    const nota23 = Number(areaFormData.get('nota23')) || 0;
+
+    const materias = [];
+    let notaFinal = 0;
+    let cantMaterias = 0;
+
+    if (materia0 != 'NINGUNA' && (nota02 > 0 || nota03 > 0) && (materia0 != materia1 && materia0 != materia2)) {
+      notaFinal += nota02 + nota03;
+      cantMaterias++;
+      materias.push({
+        'materia': materia0,
+        'segundotrimestre': nota02,
+        'tercertrimestre': nota03,
+        'total': nota02 + nota03
+      });
+    }
+
+    if (materia1 != 'NINGUNA' && (nota12 > 0 || nota13 > 0) && (materia1 != materia0 && materia1 != materia2)) {
+      notaFinal += nota12 + nota13;
+      cantMaterias++;
+      materias.push({
+        'materia': materia1,
+        'segundotrimestre': nota12,
+        'tercertrimestre': nota13,
+        'total': nota12 + nota13
+      });
+    }
+
+    if (materia2 != 'NINGUNA' && (nota22 > 0 || nota23 > 0)&& (materia2 != materia0 && materia2 != materia1)) {
+      notaFinal += nota22 + nota23;
+      cantMaterias++;
+      materias.push({
+        'materia': materia2,
+        'segundotrimestre': nota22,
+        'tercertrimestre': nota23,
+        'total': nota22 + nota23
+      });
+    }
+
+    if (materia0 != 'NINGUNA' && (materia0 == materia1 || materia0 == materia2)) {
+      alert('Área 1 esta duplicado');
+      return [];
+    }
+
+    if (materia1 != 'NINGUNA' && (materia1 == materia0 || materia1 == materia2)) {
+      alert('Área 2 esta duplicado');
+      return [];
+    }
+
+    if (materias.length == 0) {
+      alert('Seleccionar áreas o asignar notas válidas');
+      return [];
+    }
+
+    if (notaFinal > 30) {
+      alert('Nota superior a 30');
+      return [];
+    }
+
+    return materias;
+  }
+
+  const btnRenerarReporte = document.getElementById('btn-generar-reporte');
+  btnRenerarReporte?.addEventListener('click', (evt)=>{
+    evt.preventDefault();
+    const estudianteForm = document.getElementById('estudiante-form');
+    const estudianteManager = new FormData(estudianteForm);
+    const estudiante = validarEstudiante(estudianteManager);
+
+    if (Object.keys(estudiante).length == 0){
+      alert('😱😨 Verificar datos del estudiante');
+      return;
+    }
+
+    const areasForm = document.getElementById('areas-form');
+    const areasManager = new FormData(areasForm);
+    const materias = validarMaterias(areasManager);
+
+    if (materias.length == 0){
+      return;
+    }
+
+
+    localStorage.setItem('estudiante', JSON.stringify(estudiante));
+    localStorage.setItem('materias', JSON.stringify(materias));
+
+    setTimeout(() => {
+      location.href='/reporte';
+    }, 1000);
+  })
+</script>
